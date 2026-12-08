@@ -381,8 +381,8 @@ form.enquiry .btn{justify-self:start}
 .nl-card,.nl-card.wide{grid-column:auto;grid-template-columns:1fr;gap:16px}
 .nl-card.wide .vframe{order:0}
 .nl-card .vframe{padding:8px;border-radius:13px}
-.nl-card .vwrap{aspect-ratio:4/5}
-.nl-card .vwrap video{object-fit:contain;background:#14121f}
+.nl-card .vwrap{aspect-ratio:1.17/1}
+.nl-card .vwrap video{object-fit:cover;object-position:50% 0}
 .nl-copy h3{font-size:clamp(1.35rem,2vw,1.8rem)}
 .nl-copy p{font-size:15px;line-height:1.6;margin:12px 0 14px}
 .nl-copy .chips li{font-size:12px;padding:5px 9px}
@@ -401,7 +401,7 @@ form.enquiry .btn{justify-self:start}
 .podcast-copy p{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:9px 0}
 .podcast-copy a{font-size:13px;font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
 @media(max-width:860px){.nl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.podcast-grid{grid-template-columns:1fr;max-width:620px}}
-@media(max-width:560px){.nl-grid{grid-template-columns:1fr}.nl-card .vwrap{aspect-ratio:4/5}.podcast-card{grid-template-columns:88px minmax(0,1fr);gap:13px;padding:12px}.podcast-thumb{width:88px;height:104px}.podcast-work{padding-block:48px}}
+@media(max-width:560px){.nl-grid{grid-template-columns:1fr}.podcast-card{grid-template-columns:88px minmax(0,1fr);gap:13px;padding:12px}.podcast-thumb{width:88px;height:104px}.podcast-work{padding-block:48px}}
 
 /* ================= RESPONSIVE ================= */
 @media (max-width:980px){
