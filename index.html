@@ -162,6 +162,10 @@ nav a.cta:hover{background:var(--red)}
 @media (max-width:700px){.shots.duo{grid-template-columns:1fr;gap:24px}.shots.duo .frame:nth-child(2){margin-top:0}.frame.scroll .scroll-view{height:320px}}
 
 /* Newsletter works */
+.vwrap{cursor:pointer}
+.vwrap:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vhint{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:99px;background:rgba(34,31,59,.82);color:#FBF7EF;font-size:12px;font-weight:500;letter-spacing:.04em;pointer-events:none;transition:opacity .3s}
+.vwrap.playing .vhint{opacity:0}
 .nl .in{position:relative;padding-block:72px 96px}
 .nl .in::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
 .nl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;align-items:start}
@@ -586,10 +590,9 @@ form.enquiry .btn{justify-self:start}
     <div class="nl-grid">
       <article class="nl-card" data-reveal style="--d:0s">
         <div class="vframe"><div class="vwrap">
-          <video autoplay muted loop playsinline preload="metadata" poster="newsletters/glute-issue.jpg" aria-label="Scrolling walkthrough of the Glute Issue newsletter for Danielly's Fitness">
+          <video muted loop playsinline preload="auto" poster="newsletters/glute-issue.jpg" aria-label="Scrolling walkthrough of the Glute Issue newsletter for Danielly's Fitness">
             <source src="newsletters/glute-issue.mp4" type="video/mp4">
           </video>
-          <button class="vctl" type="button" aria-label="Pause video"><svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg><svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.5.5 0 0 0 .76.43l9.3-5.8a.5.5 0 0 0 0-.86l-9.3-5.8A.5.5 0 0 0 4 2.2z"/></svg></button>
         </div></div>
         <div class="nl-copy">
           <span class="chapter">The newsletter</span>
@@ -601,10 +604,9 @@ form.enquiry .btn{justify-self:start}
       </article>
       <article class="nl-card" data-reveal style="--d:0s">
         <div class="vframe"><div class="vwrap">
-          <video autoplay muted loop playsinline preload="metadata" poster="newsletters/thanksgiving.jpg" aria-label="Scrolling walkthrough of the Happy Thanksgiving email for Danielly's Fitness">
+          <video muted loop playsinline preload="auto" poster="newsletters/thanksgiving.jpg" aria-label="Scrolling walkthrough of the Happy Thanksgiving email for Danielly's Fitness">
             <source src="newsletters/thanksgiving.mp4" type="video/mp4">
           </video>
-          <button class="vctl" type="button" aria-label="Pause video"><svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg><svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.5.5 0 0 0 .76.43l9.3-5.8a.5.5 0 0 0 0-.86l-9.3-5.8A.5.5 0 0 0 4 2.2z"/></svg></button>
         </div></div>
         <div class="nl-copy">
           <span class="chapter">The holiday email</span>
@@ -616,10 +618,9 @@ form.enquiry .btn{justify-self:start}
       </article>
       <article class="nl-card" data-reveal style="--d:.12s">
         <div class="vframe"><div class="vwrap">
-          <video autoplay muted loop playsinline preload="metadata" poster="newsletters/plans-launch.jpg" aria-label="Scrolling walkthrough of the workout plans launch email for Danielly's Fitness">
+          <video muted loop playsinline preload="auto" poster="newsletters/plans-launch.jpg" aria-label="Scrolling walkthrough of the workout plans launch email for Danielly's Fitness">
             <source src="newsletters/plans-launch.mp4" type="video/mp4">
           </video>
-          <button class="vctl" type="button" aria-label="Pause video"><svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg><svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.5.5 0 0 0 .76.43l9.3-5.8a.5.5 0 0 0 0-.86l-9.3-5.8A.5.5 0 0 0 4 2.2z"/></svg></button>
         </div></div>
         <div class="nl-copy">
           <span class="chapter">The launch email</span>
@@ -964,25 +965,34 @@ Because your landing page and emails should be more than just pretty. They shoul
 <script>
 (function(){
   var vids=[].slice.call(document.querySelectorAll('.nl video'));
-  function setBtn(v){var b=v.parentNode.querySelector('.vctl');if(!b)return;var p=v.paused;b.classList.toggle('paused',p);b.setAttribute('aria-label',p?'Play video':'Pause video');}
+  var canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function play(v){
+    vids.forEach(function(o){if(o!==v)stop(o)});
+    v.parentNode.classList.add('playing');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  function stop(v){
+    v.pause();
+    try{v.currentTime=0}catch(e){}
+    v.parentNode.classList.remove('playing');
+  }
   vids.forEach(function(v){
-    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
-    var b=v.parentNode.querySelector('.vctl');
-    v.dataset.user='';
-    if(b)b.addEventListener('click',function(){
-      if(v.paused){v.dataset.user='';var p=v.play();if(p&&p.catch)p.catch(function(){});}
-      else{v.dataset.user='paused';v.pause();}
-      setBtn(v);
-    });
-    v.addEventListener('play',function(){setBtn(v)});
-    v.addEventListener('pause',function(){setBtn(v)});
+    v.removeAttribute('autoplay');v.muted=true;v.defaultMuted=true;
+    var w=v.parentNode;
+    w.setAttribute('tabindex','0');
+    var hint=document.createElement('span');
+    hint.className='vhint';hint.setAttribute('aria-hidden','true');
+    hint.textContent=canHover?'Hover to play':'Tap to play';
+    w.appendChild(hint);
+    if(canHover){
+      w.addEventListener('mouseenter',function(){play(v)});
+      w.addEventListener('mouseleave',function(){stop(v)});
+    }else{
+      w.addEventListener('click',function(){v.paused?play(v):stop(v)});
+    }
+    w.addEventListener('focus',function(){play(v)});
+    w.addEventListener('blur',function(){stop(v)});
   });
-  function start(v){if(v.dataset.user==='paused')return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  if(!('IntersectionObserver' in window)){vids.forEach(start);return;}
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){var v=e.target;if(e.isIntersecting)start(v);else v.pause();});
-  },{threshold:.2});
-  vids.forEach(function(v){io.observe(v)});
 })();
 </script>
 </body>
