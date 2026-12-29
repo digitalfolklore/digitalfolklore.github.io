@@ -34,6 +34,9 @@ section{padding-bottom:88px;scroll-margin-top:72px}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{background:var(--sage);border-radius:99px;padding:2px 12px;font-size:.8rem}
 @media (max-width:860px){.wrap{display:block}header{position:static;height:auto;padding:48px 0 0}nav{display:none}main{padding:56px 0}.list>li{grid-template-columns:1fr;gap:4px}}
+/* Keep the whole left column visible on short screens */
+@media (min-width:861px){header{overflow-y:auto}}
+@media (min-width:861px) and (max-height:820px){header{padding:32px 0 20px}h1{font-size:3rem}.tagline{font-size:1.15rem}header p{margin:8px 0}nav a{padding:2px 0}}
 /* Soft circle that follows the mouse */
 #glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s}
 #glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);animation:breathe 3.5s ease-in-out infinite}
