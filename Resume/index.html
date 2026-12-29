@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micka Ella Cruz, web and email designer</title>
+<meta name="description" content="Resume and selected work of Micka Ella Cruz: landing pages, email design and digital marketing.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#1F1A17;--ink:#F3ECE1;--soft:#BCAFA0;--clay:#E8A487;--sage:#3D4232;--line:#463C35;--hover:rgba(243,236,225,.03);--glow:rgba(232,164,135,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'DM Sans',sans-serif}
+a{color:var(--clay)}
+.wrap{max-width:1140px;margin:auto;padding:0 24px;display:grid;grid-template-columns:5fr 7fr;gap:56px}
+header{position:sticky;top:0;height:100vh;padding:72px 0 40px;display:flex;flex-direction:column;justify-content:space-between}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(3rem,6vw,4.8rem);line-height:1}
+h2{font-size:2rem;margin-bottom:24px}
+h3{font-size:1.3rem}
+.tagline{font:italic 1.35rem Fraunces,Georgia,serif;color:var(--clay)}
+nav a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav a::before{content:"";display:inline-block;width:28px;height:2px;background:var(--clay);margin-right:12px;vertical-align:middle;transition:width .2s}
+nav a:hover::before,nav a:focus-visible::before,nav a[aria-current]::before{width:64px}
+main{padding:72px 0}
+section{padding-bottom:88px;scroll-margin-top:72px}
+.list{list-style:none;margin:0;padding:0}
+.list>li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 16px;border-top:1px solid var(--line);position:relative}
+.list>li::before{content:"";position:absolute;inset:6px 0;border-radius:16px;z-index:-1;pointer-events:none;transition:background-color .45s ease}
+.list>li:hover::before{background-color:var(--hover)}
+.list p{margin:6px 0}
+.when{color:var(--soft);font-size:.9rem}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{background:var(--sage);border-radius:99px;padding:2px 12px;font-size:.8rem}
+@media (max-width:860px){.wrap{display:block}header{position:static;height:auto;padding:48px 0 0}nav{display:none}main{padding:56px 0}.list>li{grid-template-columns:1fr;gap:4px}}
+/* Soft circle that follows the mouse */
+#glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s}
+#glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);animation:breathe 3.5s ease-in-out infinite}
+#glow.on{opacity:1}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+@media (prefers-reduced-motion:reduce){#glow::before{animation:none}}
+@media print{#glow{display:none}}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Micka Ella Cruz</h1>
+  <p class="tagline">Good stories deserve great design.</p>
+  <p>I design landing pages and emails with a marketing mindset, so people know what to do next.</p>
+ </div>
+ <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#toolkit">Toolkit</a></nav>
+ <p><a href="mailto:digitalfolklore.studio@gmail.com">digitalfolklore.studio@gmail.com</a><br><a href="https://digitalfolklore.github.io/">View my portfolio: Digital Folklore studio</a></p>
+</header>
+<main>
+ <section id="about"><h2>About</h2><p>I’m a brand marketing manager turned digital designer. I’ve launched online programs, built product catalogues and created full websites for clients who first hired me for something else. I fell in love with turning ideas into functional, branded pages and emails.</p><p>I hold a Bachelor of Arts in Mass Communication and I’m based in the Philippines.</p></section>
+ <section id="experience"><h2>Experience</h2><ul class="list"><li><p class="when">2022 to present</p><div><h3>Digital Marketing Manager, Email and Landing Page Designer/Developer</h3><p>I design and develop websites, landing pages and emails, launch online programs, build product catalogues and publish podcast episode pages.</p><ul class="tags"><li>WordPress</li><li>Elementor</li><li>Mailchimp</li><li>MailerLite</li><li>Kit</li><li>Figma</li></ul></div></li></ul></section>
+ <section id="work"><h2>Selected work</h2><ul class="list"><li><p class="when">Website</p><div><h3><a href="https://daniellysfitness.com/">Danielly’s Fitness</a></h3><p>A home online for a fitness and wellness brand, with a product catalogue page. It helped build client trust across the US and grow organization partnerships.</p><ul class="tags"><li>Web design</li><li>Development</li></ul></div></li><li><p class="when">Sales page</p><div><h3><a href="https://digitalfolklore.github.io/case-studies/">28-Day MomMentum</a></h3><p>A sales page for busy moms that breaks the program into five clear parts and answers doubts before sign-up.</p><ul class="tags"><li>Landing page</li></ul></div></li><li><p class="when">Email</p><div><h3><a href="https://digitalfolklore.github.io/case-studies/">Danielly’s Fitness emails</a></h3><p>A newsletter issue, a Thanksgiving thank-you and a workout plan launch.</p><ul class="tags"><li>Email design</li></ul></div></li><li><p class="when">Podcast</p><div><h3><a href="https://www.melissaparsonscoaching.com/podcast">Your Favorite You</a></h3><p>Episode pages organized into a clear, on-brand experience for Melissa Parsons.</p><ul class="tags"><li>Web updates</li></ul></div></li><li><p class="when">Podcast</p><div><h3><a href="https://learntothrivewithadhd.com/podcast/">Learn to Thrive with ADHD</a></h3><p>Episode pages that help Mande John’s coaching clients find episodes.</p><ul class="tags"><li>Web updates</li></ul></div></li></ul></section>
+ <section id="toolkit"><h2>Toolkit</h2><p><b>Websites:</b> WordPress, Elementor, Wix, GoDaddy, Canva Website Builder, WooCommerce, custom code</p><p><b>Email:</b> Mailchimp, MailerLite, Kit, Titan Email, Google Workspace</p><p><b>Design:</b> Figma, Canva</p><p><b>Podcasts and courses:</b> Buzzsprout, Libsyn, Kajabi</p><p><b>AI:</b> Claude, ChatGPT, Gemini, OpenArt AI, Higgsfield</p></section>
+</main>
+</div>
+<script>
+const root=document.documentElement;
+const links=[...document.querySelectorAll('nav a')];
+function mark(){let cur=links[0];for(const a of links){if(document.querySelector(a.hash).getBoundingClientRect().top<200)cur=a}
+if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=links.at(-1);
+links.forEach(a=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',mark,{passive:true});mark();
+
+// Soft circle that follows the mouse (ignores touch)
+const glow=document.getElementById('glow'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let x=0,y=0,tx=0,ty=0,frame=0;
+function follow(){
+ const ease=still.matches?1:.14;
+ x+=(tx-x)*ease;y+=(ty-y)*ease;
+ glow.style.transform=`translate3d(${x}px,${y}px,0)`;
+ frame=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(follow):0;
+}
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return;
+ tx=e.clientX;ty=e.clientY;
+ if(!glow.classList.contains('on')){x=tx;y=ty;glow.classList.add('on')}
+ if(!frame)frame=requestAnimationFrame(follow);
+},{passive:true});
+root.addEventListener('mouseleave',()=>glow.classList.remove('on'));
+</script>
+</body>
+</html>
